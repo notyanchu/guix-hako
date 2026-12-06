@@ -1,0 +1,21 @@
+
+name: Sync from Codeberg
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Sync trunk
+        run: |
+          git fetch --no-tags https://codeberg.org/hako/guix.git trunk
+          git push --force origin FETCH_HEAD:refs/heads/trunk
